@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Adoption Analysis System</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fas fa-bolt"></i> EV<span>Analyse</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-leaf"></i> Powering India's Green Future
+      </div>
+      <h1 class="hero-title">
+        Electric Vehicle<br />
+        <span class="highlight">Adoption Analysis</span><br />
+        System
+      </h1>
+      <p class="hero-desc">
+        A comprehensive data analytics platform tracking EV adoption across Indian states and cities.
+        Visualise trends, compare regions, and discover insights driving India's electric revolution.
+      </p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary">
+          <i class="fas fa-tachometer-alt"></i> Get Started
+        </a>
+        <a href="analysis.html" class="btn btn-outline">
+          <i class="fas fa-chart-line"></i> View Analysis
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ev-card-animated">
+        <div class="ev-icon-ring">
+          <i class="fas fa-car-side"></i>
+        </div>
+        <div class="ev-stats-mini">
+          <div class="mini-stat">
+            <span class="mini-num" data-target="2800000">0</span>
+            <span class="mini-label">EV Registrations</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-num" data-target="28">0</span>
+            <span class="mini-label">States Analysed</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-num" data-target="12000">0</span>
+            <span class="mini-label">Charging Stations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>What We Analyse</h2>
+        <p>End-to-end insights into India's electric mobility ecosystem</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h3>State-wise Adoption</h3>
+          <p>Track EV registrations across all Indian states with interactive heat maps and bar charts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Year-on-Year Growth</h3>
+          <p>Analyse annual growth trends from 2018 to 2024 with detailed line charts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-motorcycle"></i></div>
+          <h3>Vehicle Category Comparison</h3>
+          <p>Compare 2-wheeler vs 4-wheeler adoption with segment-level breakdowns.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-charging-station"></i></div>
+          <h3>Charging Infrastructure</h3>
+          <p>Visualise charging station density and distribution across cities and states.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-filter"></i></div>
+          <h3>Smart Filters</h3>
+          <p>Filter data by state, year, and vehicle type for targeted, actionable insights.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-database"></i></div>
+          <h3>Live Data Ready</h3>
+          <p>Frontend built to connect seamlessly with Flask APIs for real-time data updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS SECTION -->
+  <section class="highlights-section">
+    <div class="container">
+      <div class="highlights-grid">
+        <div class="highlight-block">
+          <i class="fas fa-trophy"></i>
+          <h3>Top Performer</h3>
+          <p>Uttar Pradesh leads with the highest two-wheeler EV registrations nationwide.</p>
+        </div>
+        <div class="highlight-block">
+          <i class="fas fa-rocket"></i>
+          <h3>Fastest Growth</h3>
+          <p>EV adoption surged by <strong>280%</strong> between 2021 and 2023 across India.</p>
+        </div>
+        <div class="highlight-block">
+          <i class="fas fa-plug"></i>
+          <h3>Charging Expansion</h3>
+          <p>India now has over <strong>12,000</strong> public EV charging stations and counting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <h2>Ready to explore EV data?</h2>
+      <p>Dive into the dashboard for interactive charts, filters, and state-level insights.</p>
+      <a href="dashboard.html" class="btn btn-primary btn-lg">
+        <i class="fas fa-arrow-right"></i> Open Dashboard
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><i class="fas fa-bolt"></i> EV<span>Analyse</span></a>
+        <p>India's Electric Vehicle Adoption Analytics Platform</p>
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 EV Adoption Analysis System | Built with <i class="fas fa-heart" style="color:#22c55e"></i> for India's Green Future</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

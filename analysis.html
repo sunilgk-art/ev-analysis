@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis | EV Adoption Analysis</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-bolt"></i> EV<span>Analyse</span>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="sidebar-section-label">Main</li>
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="analysis.html" class="active"><i class="fas fa-chart-line"></i> Analysis</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="api-status" id="api-status">
+        <i class="fas fa-circle"></i> API: Offline
+      </span>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="dashboard-wrapper" id="dashboard-wrapper">
+
+    <!-- TOP NAV BAR -->
+    <header class="dash-topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="dash-topbar-title">
+        <h1>Analysis</h1>
+        <span class="breadcrumb">Home / Analysis</span>
+      </div>
+      <div class="dash-topbar-right">
+        <button class="btn btn-outline btn-sm" id="refresh-btn" title="Refresh data">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+    </header>
+
+    <!-- LOADER OVERLAY -->
+    <div class="loader-overlay" id="loader-overlay">
+      <div class="spinner"></div>
+      <p>Loading analysis…</p>
+    </div>
+
+    <!-- ANALYSIS PAGE INTRO -->
+    <section class="analysis-intro">
+      <h2>In-depth EV Analysis</h2>
+      <p>Explore detailed visualisations of India's electric vehicle adoption trends from 2019 to 2026, covering 10 states, 10 manufacturers, 4,000 real purchase records.</p>
+    </section>
+
+    <!-- SECTION 1: STATE-WISE ADOPTION -->
+    <section class="analysis-section-block">
+      <div class="analysis-section-header">
+        <h3><i class="fas fa-map-marked-alt"></i> State-wise EV Adoption</h3>
+        <p>Comparison of total EV registrations across all major Indian states</p>
+      </div>
+      <div class="chart-card full-width">
+        <div class="chart-card-header">
+          <h3>EV Registrations — All States</h3>
+          <div class="chart-actions">
+            <button class="chart-btn active" data-chart="stateAdoptionChart" data-type="bar">Bar</button>
+            <button class="chart-btn" data-chart="stateAdoptionChart" data-type="line">Line</button>
+          </div>
+        </div>
+        <div class="chart-wrap chart-tall">
+          <canvas id="stateAdoptionChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: YEAR-WISE GROWTH -->
+    <section class="analysis-section-block">
+      <div class="analysis-section-header">
+        <h3><i class="fas fa-chart-line"></i> Year-wise EV Growth</h3>
+        <p>Annual EV registration trend from 2019 to 2024</p>
+      </div>
+      <div class="charts-section two-col">
+        <div class="chart-card">
+          <div class="chart-card-header">
+              <h3>Total EV Growth (2019–2026)</h3>
+            </div>
+          <div class="chart-wrap">
+            <canvas id="yearGrowthChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+              <h3>Year-over-Year Growth Rate (%) 2019–2026</h3>
+            </div>
+          <div class="chart-wrap">
+            <canvas id="yoyGrowthChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 2W vs 4W -->
+    <section class="analysis-section-block">
+      <div class="analysis-section-header">
+        <h3><i class="fas fa-motorcycle"></i> Two-Wheeler vs Four-Wheeler Comparison</h3>
+        <p>Segment-level adoption comparison across years and states</p>
+      </div>
+      <div class="charts-section two-col">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>2W vs 4W — Annual Trend</h3>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="twFwLineChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>2W vs 4W — Stacked by State (Top 8)</h3>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="twFwStackedChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TOP 10 STATES -->
+    <section class="analysis-section-block">
+      <div class="analysis-section-header">
+        <h3><i class="fas fa-trophy"></i> Top 10 States — Highest EV Registrations</h3>
+        <p>States ranked by cumulative EV registrations</p>
+      </div>
+      <div class="chart-card full-width">
+        <div class="chart-card-header">
+          <h3>Top 10 States by Total EV Registrations</h3>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="top10Chart"></canvas>
+        </div>
+        <div class="top10-table-wrap">
+          <table class="top10-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>State</th>
+                <th>Total EVs</th>
+                <th>Share (%)</th>
+                <th>Growth (YoY)</th>
+              </tr>
+            </thead>
+            <tbody id="top10-table-body">
+              <tr><td colspan="5" class="table-loading">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CHARGING STATIONS -->
+    <section class="analysis-section-block">
+      <div class="analysis-section-header">
+        <h3><i class="fas fa-charging-station"></i> Charging Station Distribution</h3>
+        <p>Public EV charging infrastructure across states and cities</p>
+      </div>
+      <div class="charts-section two-col">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Charging Stations per State (Top 10)</h3>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chargingStateChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Charging Station Types</h3>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chargingTypePie"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: BRAND POPULARITY -->
+    <section class="analysis-section-block">
+      <div class="analysis-section-header">
+        <h3><i class="fas fa-star"></i> EV Brand Popularity Analysis</h3>
+        <p>Top EV brands by registrations with market share and growth</p>
+      </div>
+      <div class="charts-section two-col">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Top 10 Brands — Total Registrations</h3>
+            <select id="brand-category-filter" class="sidebar-select" style="background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;width:auto;font-size:12px;padding:4px 8px">
+              <option value="">All Categories</option>
+              <option value="Two-Wheeler">Two-Wheeler</option>
+              <option value="Three-Wheeler">Three-Wheeler</option>
+              <option value="Four-Wheeler">Four-Wheeler</option>
+              <option value="Bus">Bus</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="brandBarChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Brand Market Share Distribution</h3>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="brandPieChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FUTURE PREDICTION -->
+    <section class="analysis-section-block" style="padding-bottom:32px">
+      <div class="analysis-section-header">
+        <h3><i class="fas fa-chart-line"></i> Future EV Adoption Prediction</h3>
+        <p>Linear regression forecast using historical registration data</p>
+      </div>
+      <div class="chart-card full-width">
+        <div class="chart-card-header">
+          <h3>EV Registration Forecast</h3>
+          <div class="chart-actions">
+            <label style="font-size:12px;color:#64748b;font-weight:600;margin-right:4px">Horizon (years):</label>
+            <select id="prediction-horizon" class="sidebar-select" style="background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;width:auto;font-size:12px;padding:4px 8px">
+              <option value="3" selected>3</option>
+              <option value="5">5</option>
+              <option value="7">7</option>
+              <option value="10">10</option>
+            </select>
+            <button class="chart-btn active" id="update-prediction-btn">
+              <i class="fas fa-sync-alt"></i> Update
+            </button>
+          </div>
+        </div>
+        <div class="chart-wrap chart-tall">
+          <canvas id="predictionChart"></canvas>
+        </div>
+        <div id="prediction-stats" class="prediction-stats"></div>
+      </div>
+    </section>
+
+  </div><!-- end dashboard-wrapper -->
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/analysis.js"></script>
+</body>
+</html>

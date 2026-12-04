@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | EV Adoption Analysis</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fas fa-bolt"></i> EV<span>Analyse</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1><i class="fas fa-info-circle"></i> About the Project</h1>
+      <p>Electric Vehicle Adoption Analysis System — built to inform, visualise, and inspire India's green mobility journey.</p>
+    </div>
+  </section>
+
+  <!-- PROJECT OVERVIEW -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <div class="section-tag">Project Overview</div>
+          <h2>What is the EV Adoption Analysis System?</h2>
+          <p>
+            The <strong>Electric Vehicle (EV) Adoption Analysis System</strong> is a data analytics platform designed to track,
+            visualise, and analyse the adoption of electric vehicles across Indian states and cities.
+          </p>
+          <p>
+            India is at a pivotal moment in its clean energy transition. With growing government incentives, rising fuel prices,
+            and an expanding charging infrastructure, EV adoption is accelerating. This system brings together registration data,
+            infrastructure statistics, and trend analysis into a single interactive dashboard.
+          </p>
+          <p>
+            Whether you are a policymaker, researcher, entrepreneur, or EV enthusiast, this platform provides the data-driven
+            insights needed to understand where India stands on its electric mobility journey.
+          </p>
+        </div>
+        <div class="about-visual">
+          <div class="about-stat-card">
+            <div class="about-stat"><span>2.0M+</span><p>EV Registrations Tracked</p></div>
+            <div class="about-stat"><span>10</span><p>States Covered</p></div>
+            <div class="about-stat"><span>175K+</span><p>Charging Stations Mapped</p></div>
+            <div class="about-stat"><span>8</span><p>Years of Data (2019–2026)</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJECTIVES -->
+  <section class="about-section bg-surface">
+    <div class="container">
+      <div class="section-header">
+        <h2>Project Objectives</h2>
+        <p>What this platform aims to achieve</p>
+      </div>
+      <div class="objectives-grid">
+        <div class="objective-card">
+          <div class="obj-icon"><i class="fas fa-search-location"></i></div>
+          <h3>Comprehensive State Analysis</h3>
+          <p>Provide granular, state-level EV adoption data to identify regional leaders and laggards in India's green transition.</p>
+        </div>
+        <div class="objective-card">
+          <div class="obj-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Trend Identification</h3>
+          <p>Track year-on-year EV registration growth from 2019 to 2026, highlighting acceleration points, 2022 surge (+57.2% YoY), and policy impacts.</p>
+        </div>
+        <div class="objective-card">
+          <div class="obj-icon"><i class="fas fa-balance-scale"></i></div>
+          <h3>Segment Comparison</h3>
+          <p>Compare 2-wheeler, 3-wheeler, and 4-wheeler EV adoption to understand which segments are driving India's EV growth.</p>
+        </div>
+        <div class="objective-card">
+          <div class="obj-icon"><i class="fas fa-plug"></i></div>
+          <h3>Infrastructure Mapping</h3>
+          <p>Visualise the distribution and density of EV charging stations to identify infrastructure gaps and opportunities.</p>
+        </div>
+        <div class="objective-card">
+          <div class="obj-icon"><i class="fas fa-database"></i></div>
+          <h3>Data-driven Decisions</h3>
+          <p>Empower policymakers, investors, and researchers with clean, accurate, and actionable EV data visualisations.</p>
+        </div>
+        <div class="objective-card">
+          <div class="obj-icon"><i class="fas fa-sync-alt"></i></div>
+          <h3>Live API Integration</h3>
+          <p>Frontend designed to integrate with Flask REST APIs for real-time or near-real-time data updates and reporting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGIES USED -->
+  <section class="about-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Technologies Used</h2>
+        <p>The tech stack powering the EV Adoption Analysis System</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-category">
+          <h4><i class="fas fa-desktop"></i> Frontend</h4>
+          <div class="tech-list">
+            <div class="tech-badge"><i class="fab fa-html5"></i> HTML5</div>
+            <div class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</div>
+            <div class="tech-badge"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
+            <div class="tech-badge"><i class="fas fa-chart-pie"></i> Chart.js v4</div>
+            <div class="tech-badge"><i class="fas fa-icons"></i> Font Awesome</div>
+          </div>
+        </div>
+        <div class="tech-category">
+          <h4><i class="fas fa-server"></i> Backend (Flask API)</h4>
+          <div class="tech-list">
+            <div class="tech-badge"><i class="fab fa-python"></i> Python 3.x</div>
+            <div class="tech-badge"><i class="fas fa-fire-flame-simple"></i> Flask</div>
+            <div class="tech-badge"><i class="fas fa-exchange-alt"></i> REST API</div>
+            <div class="tech-badge"><i class="fas fa-code"></i> JSON Data Format</div>
+          </div>
+        </div>
+        <div class="tech-category">
+          <h4><i class="fas fa-database"></i> Data & Analytics</h4>
+          <div class="tech-list">
+            <div class="tech-badge"><i class="fas fa-table"></i> Pandas</div>
+            <div class="tech-badge"><i class="fas fa-calculator"></i> NumPy</div>
+            <div class="tech-badge"><i class="fas fa-database"></i> SQLite / CSV</div>
+            <div class="tech-badge"><i class="fas fa-chart-bar"></i> Matplotlib</div>
+          </div>
+        </div>
+        <div class="tech-category">
+          <h4><i class="fas fa-tools"></i> Dev Tools</h4>
+          <div class="tech-list">
+            <div class="tech-badge"><i class="fab fa-git-alt"></i> Git</div>
+            <div class="tech-badge"><i class="fas fa-code-branch"></i> VS Code</div>
+            <div class="tech-badge"><i class="fas fa-network-wired"></i> Fetch API</div>
+            <div class="tech-badge"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE OVERVIEW -->
+  <section class="about-section bg-surface">
+    <div class="container">
+      <div class="section-header">
+        <h2>System Architecture</h2>
+        <p>How the frontend connects with the Flask backend</p>
+      </div>
+      <div class="arch-diagram">
+        <div class="arch-box arch-frontend">
+          <i class="fas fa-desktop"></i>
+          <strong>Frontend</strong>
+          <span>HTML / CSS / JS</span>
+          <span>Chart.js</span>
+        </div>
+        <div class="arch-arrow">
+          <i class="fas fa-arrow-right"></i>
+          <span>HTTP / Fetch API</span>
+          <i class="fas fa-arrow-left"></i>
+          <span>JSON Response</span>
+        </div>
+        <div class="arch-box arch-backend">
+          <i class="fas fa-server"></i>
+          <strong>Flask API</strong>
+          <span>REST Endpoints</span>
+          <span>Data Processing</span>
+        </div>
+        <div class="arch-arrow">
+          <i class="fas fa-arrow-right"></i>
+          <span>Query</span>
+          <i class="fas fa-arrow-left"></i>
+          <span>Results</span>
+        </div>
+        <div class="arch-box arch-data">
+          <i class="fas fa-database"></i>
+          <strong>Data Layer</strong>
+          <span>Pandas / SQLite</span>
+          <span>CSV / Dataset</span>
+        </div>
+      </div>
+
+      <div class="api-endpoints">
+        <h4><i class="fas fa-plug"></i> Flask API Endpoints</h4>
+        <div class="endpoint-list">
+          <div class="endpoint-row">
+            <span class="method get">GET</span>
+            <code>/api/kpi/summary</code>
+            <span class="endpoint-desc">Returns total registrations, states, charging stations, top category</span>
+          </div>
+          <div class="endpoint-row">
+            <span class="method get">GET</span>
+            <code>/api/ev/state-wise</code>
+            <span class="endpoint-desc">State-wise EV registration data with optional ?state=&amp;year= filters</span>
+          </div>
+          <div class="endpoint-row">
+            <span class="method get">GET</span>
+            <code>/api/ev/year-wise</code>
+            <span class="endpoint-desc">Annual EV registration and growth rate data (2019–2026)</span>
+          </div>
+          <div class="endpoint-row">
+            <span class="method get">GET</span>
+            <code>/api/ev/vehicle-type</code>
+            <span class="endpoint-desc">Breakdown by vehicle type: 2W, 3W, 4W, Bus</span>
+          </div>
+          <div class="endpoint-row">
+            <span class="method get">GET</span>
+            <code>/api/ev/top10</code>
+            <span class="endpoint-desc">Top 10 states ranked by total EV registrations</span>
+          </div>
+          <div class="endpoint-row">
+            <span class="method get">GET</span>
+            <code>/api/charging/stations</code>
+            <span class="endpoint-desc">Charging station count per state and station type distribution</span>
+          </div>
+          <div class="endpoint-row">
+            <span class="method get">GET</span>
+            <code>/api/ev/states/list</code>
+            <span class="endpoint-desc">List of all available states for filter dropdowns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><i class="fas fa-bolt"></i> EV<span>Analyse</span></a>
+        <p>India's Electric Vehicle Adoption Analytics Platform</p>
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 EV Adoption Analysis System | Built with <i class="fas fa-heart" style="color:#22c55e"></i> for India's Green Future</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

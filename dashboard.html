@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | EV Adoption Analysis</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-bolt"></i> EV<span>Analyse</span>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="sidebar-section-label">Main</li>
+        <li>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        </li>
+        <li>
+          <a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        </li>
+        <li>
+          <a href="analysis.html"><i class="fas fa-chart-line"></i> Analysis</a>
+        </li>
+        <li>
+          <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+        </li>
+        <li class="sidebar-section-label">Filters</li>
+        <li class="sidebar-filter">
+          <label for="sb-state"><i class="fas fa-map-pin"></i> State</label>
+          <select id="sb-state" class="sidebar-select">
+            <option value="all">All States</option>
+          </select>
+        </li>
+        <li class="sidebar-filter">
+          <label for="sb-year"><i class="fas fa-calendar"></i> Year</label>
+          <select id="sb-year" class="sidebar-select">
+            <option value="all">All Years</option>
+            <!-- Populated dynamically by dashboard.js → populateYearDropdown() -->
+          </select>
+        </li>
+        <li class="sidebar-filter">
+          <label for="sb-vehicle"><i class="fas fa-car"></i> Vehicle Type</label>
+          <select id="sb-vehicle" class="sidebar-select">
+            <option value="all">All Types</option>
+            <option value="2W">Two-Wheeler</option>
+            <option value="3W">Three-Wheeler</option>
+            <option value="4W">Four-Wheeler</option>
+            <option value="bus">Bus / Heavy</option>
+          </select>
+        </li>
+        <li class="sidebar-filter">
+          <button class="btn btn-primary btn-sm w-full" id="apply-filters-btn">
+            <i class="fas fa-filter"></i> Apply Filters
+          </button>
+        </li>
+        <li class="sidebar-filter">
+          <button class="btn btn-outline btn-sm w-full" id="reset-filters-btn">
+            <i class="fas fa-undo"></i> Reset Filters
+          </button>
+        </li>
+        <li class="sidebar-filter">
+          <button class="btn btn-outline btn-sm w-full" id="download-csv-btn">
+            <i class="fas fa-download"></i> Download CSV
+          </button>
+        </li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="api-status" id="api-status">
+        <i class="fas fa-circle"></i> API: Offline
+      </span>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="dashboard-wrapper" id="dashboard-wrapper">
+
+    <!-- TOP NAV BAR -->
+    <header class="dash-topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="dash-topbar-title">
+        <h1>Dashboard</h1>
+        <span class="breadcrumb">Home / Dashboard &nbsp;·&nbsp; <i class="fas fa-database" style="font-size:11px"></i> ev_adoption_analysis_dataset_4000.csv &nbsp;·&nbsp; 2019–2026</span>
+      </div>
+      <div class="dash-topbar-right">
+        <span class="last-updated" id="last-updated">Last updated: —</span>
+        <span class="filter-active-badge hidden" id="filter-badge">
+          <i class="fas fa-filter"></i> Filtered
+        </span>
+        <button class="btn btn-outline btn-sm" id="refresh-btn" title="Refresh data">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+    </header>
+
+    <!-- LOADER OVERLAY -->
+    <div class="loader-overlay" id="loader-overlay">
+      <div class="spinner"></div>
+      <p>Loading data…</p>
+    </div>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-section">
+      <div class="kpi-card" id="kpi-registrations">
+        <div class="kpi-icon"><i class="fas fa-car-side"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-label">Total EV Registrations</span>
+          <span class="kpi-value" id="kpi-val-registrations">—</span>
+          <span class="kpi-delta positive" id="kpi-delta-registrations"></span>
+        </div>
+      </div>
+      <div class="kpi-card" id="kpi-states">
+        <div class="kpi-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-label">States Analysed</span>
+          <span class="kpi-value" id="kpi-val-states">—</span>
+        </div>
+      </div>
+      <div class="kpi-card" id="kpi-stations">
+        <div class="kpi-icon"><i class="fas fa-charging-station"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-label">Charging Stations</span>
+          <span class="kpi-value" id="kpi-val-stations">—</span>
+          <span class="kpi-delta positive" id="kpi-delta-stations"></span>
+        </div>
+      </div>
+      <div class="kpi-card" id="kpi-category">
+        <div class="kpi-icon"><i class="fas fa-motorcycle"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-label">Most Popular Category</span>
+          <span class="kpi-value" id="kpi-val-category">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS PANEL -->
+    <section class="insights-section" id="insights-section" style="display:none">
+      <div class="insights-header">
+        <h3><i class="fas fa-lightbulb"></i> Key Insights</h3>
+        <span class="insights-subtitle">Auto-generated from latest data</span>
+      </div>
+      <div class="insights-grid" id="insights-grid">
+        <!-- Populated dynamically by dashboard.js -->
+      </div>
+    </section>
+
+    <!-- CHARTS ROW 1 -->
+    <section class="charts-section">
+      <div class="chart-card chart-large">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-chart-bar"></i> EV Registrations by State (Top 10)</h3>
+          <div class="chart-actions">
+            <button class="chart-btn active" data-chart="state-bar" data-type="bar">Bar</button>
+            <button class="chart-btn" data-chart="state-bar" data-type="horizontalBar">Horizontal</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="stateBarChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card chart-small">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-chart-pie"></i> Vehicle Type Distribution</h3>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="vehiclePieChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW 2 -->
+    <section class="charts-section">
+      <div class="chart-card chart-small">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-chart-area"></i> Year-wise EV Growth</h3>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="yearLineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card chart-large">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-plug"></i> Charging Station Distribution (Top 10 States)</h3>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chargingBarChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA TABLE -->
+    <section class="table-section">
+      <div class="table-card">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-table"></i> State-wise EV Summary</h3>
+          <input type="text" id="table-search" class="table-search" placeholder="Search state…" />
+        </div>
+        <div class="table-wrap">
+          <table id="ev-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>State</th>
+                <th>Total EVs</th>
+                <th>2-Wheeler</th>
+                <th>4-Wheeler</th>
+                <th>Charging Stations</th>
+                <th>YoY Growth</th>
+              </tr>
+            </thead>
+            <tbody id="ev-table-body">
+              <tr><td colspan="7" class="table-loading">Loading data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA IMPORT SECTION -->
+    <section class="table-section" id="import-section" style="display:none">
+      <div class="table-card">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-upload"></i> Import Dataset (CSV)</h3>
+          <button class="chart-btn" id="toggle-import-btn">
+            <i class="fas fa-chevron-down"></i> Show
+          </button>
+        </div>
+        <div id="import-form-wrap" style="display:none; margin-top:16px">
+          <div class="import-form">
+            <div class="import-field">
+              <label>Target Table</label>
+              <select id="import-table" class="sidebar-select" style="background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0">
+                <option value="ev_registrations">EV Registrations</option>
+                <option value="charging_stations">Charging Stations</option>
+              </select>
+            </div>
+            <div class="import-field">
+              <label>Source / Provenance</label>
+              <input type="text" id="import-source" class="table-search" placeholder="e.g. VAHAN, MoRTH" value="Upload" style="width:100%"/>
+            </div>
+            <div class="import-field import-field-wide">
+              <label>CSV File</label>
+              <input type="file" id="import-file" accept=".csv" class="table-search" style="width:100%;padding:6px"/>
+            </div>
+            <div class="import-field">
+              <button class="btn btn-primary" id="import-submit-btn">
+                <i class="fas fa-upload"></i> Import
+              </button>
+            </div>
+          </div>
+          <div id="import-result" class="import-result hidden"></div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end dashboard-wrapper -->
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
